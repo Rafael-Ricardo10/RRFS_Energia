@@ -64,7 +64,7 @@
 #define PIN_RELE_INV_BAIXA    26
 #define PIN_RELE_LAMP_EXT     33
 #define PIN_RELE_LAMP_JARD    32      // rele da iluminacao de jardim
-#define PIN_AC_SINAL_ALTA     36
+#define PIN_AC_SINAL_ALTA     21
 #define PIN_SINAL_CASA        39
 #define PIN_RELE_INV_ALTA     25
 
