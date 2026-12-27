@@ -4,13 +4,21 @@
 
 Feito para aproveitar ao máximo a energia gerada em uma casa **100% offgrid** (sem rede da concessionária).
 
-![versão](https://img.shields.io/badge/versão-3.0-blue)
+![versão](https://img.shields.io/badge/versão-3.1-blue)
 ![plataforma](https://img.shields.io/badge/plataforma-ESP32-green)
-![cliente](https://img.shields.io/badge/cliente-Linux%20desktop-orange)
+![cliente](https://img.shields.io/badge/cliente-Linux%20%7C%20Android-orange)
 
 ---
 
-## 🆕 Novidades da versão 3.0
+## 🆕 Novidades da versão 3.1
+
+- 📱 **Cliente Android** (primeira versão).
+- 🔀 **Fluxo de energia** animado por setas e Ah restantes na bateria.
+- 📝 A descrição da atualização aparece antes de confirmar.
+- 📌 O ESP32 recusa atualização com pinos diferentes dos seus.
+- 🐛 Corrigido o erro 404 ao atualizar o cliente.
+
+## Novidades da versão 3.0
 
 - 🌍 **Acesso remoto** pela rede Tox, sem abrir porta no roteador e sem computador servidor.
 - 🖥️ **Cliente desktop** em Python, com todos os status e controles, na bandeja do sistema.
@@ -109,7 +117,7 @@ Para o ESP32 comum (sem PSRAM) conseguir usar a rede Tox, foram criadas bibliote
 ## 📥 Instalação do firmware
 
 1. Arduino IDE com o núcleo **ESP32 3.x** e a biblioteca **NimBLE-Arduino 2.x**.
-2. Abra `RRFS_ENERGIA_v3_0/RRFS_ENERGIA_v3_0.ino`. Os arquivos `rrfs_*` aparecem como abas.
+2. Abra `RRFS_ENERGIA_v3_1/RRFS_ENERGIA_v3_1.ino`. Os arquivos `rrfs_*` aparecem como abas.
 3. Placa **ESP32 Dev Module**.
 4. Partição **Minimal SPIFFS (1.9MB APP with OTA)**. É obrigatória.
 5. Compile e grave.
@@ -148,6 +156,15 @@ Opções: `--sem-autostart`, `--sem-apt`, `--desinstalar`.
 
 ---
 
+## 📱 Cliente Android
+
+```bash
+cd V3.1/RRFS_Mobile
+./build_apk.sh
+```
+
+Instale o APK, toque em **Colar ID** e aceite o código na página do ESP32. Tem status, fluxo de energia, cargas externas, reserva e atualização do ESP32. As demais configurações ficam no cliente desktop.
+
 ## 🔄 Atualizações
 
 O botão **Atualizar** (no cliente ou na página do ESP32) faz o ESP32 baixar a versão mais nova da pasta [`Update_Copilado`](Update_Copilado) por HTTPS. O cliente verifica uma vez por dia e avisa. Nada é instalado sem confirmação.
@@ -169,7 +186,6 @@ O botão **Atualizar** (no cliente ou na página do ESP32) faz o ESP32 baixar a 
 
 ## 🚧 Próximos projetos
 
-- 📱 **Cliente para celular** (futuro).
 - ⛽ Integração com gerador.
 
 ---
