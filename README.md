@@ -242,7 +242,7 @@ O IPA é publicado **sem assinatura**. Cada usuário o assina com o próprio App
 
 Se o iPhone mostrar **Desenvolvedor não confiável**, abra **Ajustes → Geral → VPN e Gerenciamento de Dispositivo**, toque no seu Apple ID e em **Confiar**.
 
-> Com Apple ID gratuito, o app vale por **7 dias**; depois, instale de novo pelo iloader. Há também o limite de 3 apps instalados desse modo por aparelho.
+> Com Apple ID gratuito, o app vale por **7 dias**; depois, instale de novo pelo iloader.
 >
 > O iloader é um projeto de terceiros. Baixe-o somente pelo link oficial acima.
 
