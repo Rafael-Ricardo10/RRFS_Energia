@@ -4,15 +4,28 @@
 
 Feito para aproveitar ao máximo a energia gerada em uma casa **100% offgrid** (sem rede da concessionária).
 
-![versão](https://img.shields.io/badge/versão-3.1-blue)
+![versão](https://img.shields.io/badge/versão-3.3-blue)
 ![plataforma](https://img.shields.io/badge/plataforma-ESP32-green)
-![cliente](https://img.shields.io/badge/cliente-Linux%20%7C%20Android-orange)
+![cliente](https://img.shields.io/badge/cliente-Linux%20%7C%20Android%20%7C%20iPhone-orange)
 
 ---
 
-## 🆕 Novidades da versão 3.1
+## 🆕 Novidades da versão 3.3
 
-- 📱 **Cliente Android** (primeira versão).
+> **Versões atuais:** firmware do ESP32 **3.3** · cliente desktop e app mobile **3.2**.
+
+- 🌙 **Calibração automática do zero** do sensor do painel durante a noite.
+
+## Novidades da versão 3.2
+
+- 📱 **App para Android e iPhone** com as mesmas telas e comandos do cliente desktop.
+- 🎯 Leitura do painel corrigida para **controladores PWM** em corrente baixa.
+- 🔀 Setas do fluxo de energia **animadas**, com a porcentagem de cada item.
+- 💬 Aviso correto quando o ESP32 já está atualizado.
+
+## Novidades da versão 3.1
+
+- 📱 Primeira versão do cliente Android.
 - 🔀 **Fluxo de energia** animado por setas e Ah restantes na bateria.
 - 📝 A descrição da atualização aparece antes de confirmar.
 - 📌 O ESP32 recusa atualização com pinos diferentes dos seus.
@@ -32,7 +45,7 @@ Feito para aproveitar ao máximo a energia gerada em uma casa **100% offgrid** (
 
 ## 📑 Índice
 
-[Funcionalidades](#-funcionalidades) · [Acesso remoto](#-acesso-remoto) · [Hardware](#-hardware-e-pinagem) · [Firmware](#-instalação-do-firmware) · [Primeiro acesso](#-primeiro-acesso) · [Cliente](#-cliente-desktop) · [Atualizações](#-atualizações) · [Problemas](#-solução-de-problemas) · [Segurança](#-aviso-de-segurança)
+[Funcionalidades](#-funcionalidades) · [Acesso remoto](#-acesso-remoto) · [Hardware](#-hardware-e-pinagem) · [Firmware](#-instalação-do-firmware) · [Primeiro acesso](#-primeiro-acesso) · [Cliente desktop](#-cliente-desktop) · [App mobile](#-app-mobile-android-e-iphone) · [Atualizações](#-atualizações) · [Problemas](#-solução-de-problemas) · [Segurança](#-aviso-de-segurança)
 
 ---
 
@@ -47,6 +60,7 @@ Feito para aproveitar ao máximo a energia gerada em uma casa **100% offgrid** (
 - ❤️‍🩹 **Saúde da bateria:** resistência interna e capacidade ao longo do tempo.
 - 📈 **Histórico de 30 dias**, hora a hora.
 - 🎯 **Calibração automática** do sensor do painel e detecção de relé invertido.
+- 🌙 **Zero noturno:** se o painel mostrar corrente à noite, o sistema corrige o zero do sensor. Só age 3 horas longe de qualquer radiação solar prevista, sem a bateria carregando.
 - 🔌 **Diagnóstico do inversor** pelo sinal AC, com religamento.
 
 ### Comportamento do inversor ao reiniciar
@@ -117,7 +131,7 @@ Para o ESP32 comum (sem PSRAM) conseguir usar a rede Tox, foram criadas bibliote
 ## 📥 Instalação do firmware
 
 1. Arduino IDE com o núcleo **ESP32 3.x** e a biblioteca **NimBLE-Arduino 2.x**.
-2. Abra `RRFS_ENERGIA_v3_1/RRFS_ENERGIA_v3_1.ino`. Os arquivos `rrfs_*` aparecem como abas.
+2. Abra `V3.3/RRFS_ENERGIA_v3_3/RRFS_ENERGIA_v3_3.ino`. Os arquivos `rrfs_*` aparecem como abas.
 3. Placa **ESP32 Dev Module**.
 4. Partição **Minimal SPIFFS (1.9MB APP with OTA)**. É obrigatória.
 5. Compile e grave.
@@ -141,7 +155,7 @@ Sem roteador, o ESP32 cria a própria rede e continua controlando o sistema. Sem
 Para Debian e derivados, desenvolvido para KDE Plasma (Xorg e Wayland).
 
 ```bash
-cd RRFS_Cliente
+cd V3.2/RRFS_Cliente
 ./install.sh
 ```
 
@@ -156,19 +170,101 @@ Opções: `--sem-autostart`, `--sem-apt`, `--desinstalar`.
 
 ---
 
-## 📱 Cliente Android
+## 📱 App mobile (Android e iPhone)
+
+O app tem Painel, Bateria e BMS, Controle, Sensores, Previsão, Histórico, Padrões, Saúde, Logs, Sistema e Conexão.
+
+**Não distribuímos APK nem IPA prontos:** cada usuário compila o próprio app.
+
+### 1. Instalar as dependências no Debian
+
+Use um usuário comum com permissão de `sudo`, com internet e alguns GB livres.
 
 ```bash
-cd V3.1/RRFS_Mobile
-./build_apk.sh
+sudo apt update
+sudo apt install -y python3 python3-venv git curl unzip xz-utils zip gh
 ```
 
-Instale o APK, toque em **Colar ID** e aceite o código na página do ESP32. Tem status, fluxo de energia, cargas externas, reserva e atualização do ESP32. As demais configurações ficam no cliente desktop.
+Só para iPhone, instale também o suporte ao cabo USB:
+
+```bash
+sudo apt install -y usbmuxd libimobiledevice-utils usbutils
+```
+
+Para o iPhone você também precisa de uma conta no GitHub (o IPA é compilado em um Mac do GitHub Actions) e de um Apple ID.
+
+### 2. Compilar
+
+Baixe o projeto e execute o script:
+
+```bash
+git clone https://github.com/Rafael-Ricardo10/RRFS_Energia.git
+cd RRFS_Energia/V3.2/RRFS_Mobile
+bash construir_mobile.sh
+```
+
+Não rode com `sudo`; o script pede a senha quando precisar. No menu:
+
+| Opção | O que faz |
+|---|---|
+| 1 | Compila o APK (Android) |
+| 2 | Compila o IPA (iPhone) |
+| 3 | Compila os dois |
+| 4 | Prepara o iPhone no cabo USB |
+| 5 | Instala no iPhone um IPA já pronto |
+
+Na primeira compilação do iPhone, o script pede o login no GitHub e cria um repositório privado na **sua** conta. A primeira compilação demora. Os arquivos prontos ficam em `V3.2/RRFS_Mobile/raiz/`.
+
+### Android
+
+1. Copie para o celular o arquivo `.apk` da pasta `raiz/`.
+2. Abra o arquivo e permita **instalar apps desconhecidos** quando o Android pedir.
+
+### iPhone
+
+O IPA é publicado **sem assinatura**. Cada usuário o assina com o próprio Apple ID usando o **iloader** (Windows, macOS ou Linux):
+
+- Projeto: https://github.com/nab138/iloader
+- Download: https://github.com/nab138/iloader/releases
+
+1. Instale o iloader no computador. No Windows, instale também o iTunes. No Linux, o `usbmuxd`.
+2. Use o arquivo `.ipa` da pasta `raiz/`.
+3. Ligue o iPhone pelo cabo USB, desbloqueie e toque em **Confiar neste computador**.
+4. No iloader, entre com o seu Apple ID, escolha o iPhone e importe o IPA.
+
+#### Ativar o Modo de Desenvolvedor (iOS 16 ou mais novo)
+
+1. Abra **Ajustes → Privacidade e Segurança → Modo de Desenvolvedor**. A opção costuma aparecer só depois de instalar o app.
+2. Ative a chave e toque em **Reiniciar**.
+3. Depois de reiniciar, desbloqueie o iPhone, confirme em **Ativar** e digite o código.
+
+#### Confiar no seu Apple ID
+
+Se o iPhone mostrar **Desenvolvedor não confiável**, abra **Ajustes → Geral → VPN e Gerenciamento de Dispositivo**, toque no seu Apple ID e em **Confiar**.
+
+> Com Apple ID gratuito, o app vale por **7 dias**; depois, instale de novo pelo iloader. Há também o limite de 3 apps instalados desse modo por aparelho.
+>
+> O iloader é um projeto de terceiros. Baixe-o somente pelo link oficial acima.
+
+### Primeiro uso do app
+
+1. Na tela **Conexão**, toque em **Colar ID** e depois em **Salvar e conectar**.
+2. Na página do ESP32, aceite o código mostrado pelo app.
+
+No iPhone, a busca automática na rede local pode não funcionar; o app continua conectando pelo relay. Permita o acesso à **rede local** quando o iPhone pedir.
 
 ## 🔄 Atualizações
 
-O botão **Atualizar** (no cliente ou na página do ESP32) faz o ESP32 baixar a versão mais nova da pasta [`Update_Copilado`](Update_Copilado) por HTTPS. O cliente verifica uma vez por dia e avisa. Nada é instalado sem confirmação.
+| O quê | Como atualizar |
+|---|---|
+| ESP32 | Botão no cliente desktop, no app ou na página do ESP32. O firmware vai direto do GitHub para o ESP32 |
+| Cliente desktop | Botão **Atualizar o cliente** |
+| App Android | Baixar o código novo, compilar e instalar o APK |
+| App iPhone | Baixar o código novo, compilar e instalar o IPA pelo iloader |
 
+O cliente e o app mostram a descrição da nova versão antes de confirmar. Nada é instalado sem confirmação.
+
+> A partir da 3.1, o ESP32 recusa uma atualização com pinos diferentes dos seus. Nesse caso, baixe o código, ajuste os pinos e grave pelo cabo USB.
 
 ---
 
@@ -180,6 +276,8 @@ O botão **Atualizar** (no cliente ou na página do ESP32) faz o ESP32 baixar a 
 | Cliente não conecta | Confira o ID e se o cliente foi aceito |
 | "Aguardando aceite" | Atualize a página do ESP32 e aceite |
 | Compilação "Sketch too big" | Use a partição Minimal SPIFFS |
+| iPhone: app não abre | Ative o Modo de Desenvolvedor e confie no seu Apple ID |
+| iPhone: app parou depois de uma semana | Reinstale pelo iloader |
 | Atualização falhou | Veja a "Última tentativa" na página Atualizar |
 
 ---
